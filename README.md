@@ -2,6 +2,8 @@
 
 A dark gothic fairytale action game that runs in a phone or desktop browser.
 
+**[Play it in your browser](https://fan-zhu.com/Lullabane/)**, on a phone or a computer. Nothing to install, and better with headphones.
+
 The winter Wren went quiet, the house of Marrow stopped its clocks and forbade all music. Her sister Ottilie kept one thing back: a music box with a broken tooth. On the longest night she winds it anyway. The tune plays downward, and she goes with it, through three nightmares, to bring back the voices the lullaby has lost.
 
 ![Ottilie on the path into the Weeping Garden, under a full moon](docs/garden.jpg)
