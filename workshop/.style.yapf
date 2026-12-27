@@ -1,0 +1,20 @@
+[style]
+based_on_style = pep8
+column_limit = 120
+continuation_indent_width = 4
+split_before_first_argument = true
+split_before_named_assigns = false
+split_before_expression_after_opening_paren = false
+split_before_logical_operator = false
+split_before_arithmetic_operator = false
+dedent_closing_brackets = false
+coalesce_brackets = true
+each_dict_entry_on_separate_line = false
+allow_split_before_dict_value = false
+blank_line_before_nested_class_or_def = false
+blank_lines_around_top_level_definition = 1
+join_multiple_lines = false
+split_penalty_after_opening_bracket = 60
+split_penalty_for_added_line_split = 40
+spaces_around_subscript_colon = false
+spaces_before_comment = 2

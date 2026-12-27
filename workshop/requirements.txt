@@ -1,0 +1,16 @@
+# what the art, the lettering and the score were made with (Python 3.13), plus ffmpeg, git and a C compiler
+numpy==2.5.3
+scipy==1.18.1
+opencv-python-headless==5.0.0.93
+pillow==13.0.0
+cairocffi==1.7.1       # needs the cairo library
+embreex==4.4.0.post1   # light and shadow
+scikit-image==0.26.0
+fast-simplification==0.2.0
+xatlas==0.0.11
+bpy==5.3.1             # Blender, for the poses of the statues
+fonttools==4.67.0
+brotli==1.2.1
+numba==0.68.1          # from here on: the score
+soundfile==0.14.0
+pyloudnorm==0.2.0
