@@ -1,0 +1,4 @@
+# written by the scripts in workshop/, or not ours
+data/
+lib/
+js/sizes.js

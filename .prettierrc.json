@@ -1,0 +1,8 @@
+{
+  "printWidth": 150,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "arrowParens": "avoid",
+  "objectWrap": "collapse",
+  "overrides": [{ "files": "test/*.js", "options": { "printWidth": 120, "objectWrap": "preserve" } }]
+}

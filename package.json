@@ -1,0 +1,18 @@
+{
+  "name": "lullabane",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dark gothic fairytale action game for phone and desktop browsers",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node test/touch.js && node test/edges.js && node test/play.js",
+    "touch": "node test/touch.js",
+    "edges": "node test/edges.js",
+    "play": "node test/play.js",
+    "format": "prettier --write js test"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "prettier": "3.6.2"
+  }
+}
