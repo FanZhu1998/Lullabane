@@ -1,6 +1,6 @@
 # The workshop
 
-Everything in the game that is not written by hand: the buildings, the figures, their surfaces, the story pictures, the name on the title screen and the score. The game does not need any of this to run. It is here to be read, and to be changed.
+Everything in the game that is not written by hand: the buildings, the figures, their surfaces, the story pictures, the name on the title screen and the score. The one exception is [Ottilie](#ottilie), whose head comes from another artist. The game does not need any of this to run. It is here to be read, and to be changed.
 
 ## Run it
 
@@ -14,7 +14,7 @@ sh workshop/build.sh     # all of it, in about 11 minutes on two cores
 
 `build.sh` can also make one part: `sh workshop/build.sh figures`, or `surfaces`, `places`, `marks`, `pictures`, `lettering`, `music`. To leave the game's own files alone, name another folder, and the new pieces go into a copy of the game there: `GAME=/tmp/try sh workshop/build.sh marks`.
 
-On the Linux machine where they were made, with the listed versions, this gives exactly the files that are already here, byte for byte. Elsewhere small things may differ: the last digit of a number on another processor, or the numerals on the clocks, which use the computer's own serif font.
+On the Linux machine where they were made, with the listed versions, this gives exactly the files that are already here, byte for byte, apart from [Ottilie](#ottilie) and the two story pictures she is in. Elsewhere small things may differ: the last digit of a number on another processor, or the numerals on the clocks, which use the computer's own serif font.
 
 ## Where it starts
 
@@ -44,6 +44,12 @@ Two things were not made here, and `fetch.sh` gets them from their makers:
 | `art/foe_*.py` | The eight she fights. `foekit.py` holds what they share: porcelain, clay, jointed hands, robes, lace, roses and bark |
 | `art/doll.py` | The head that all the porcelain faces are cast from |
 | `art/sculpt.py`, `cloth.c` | The table they are made on: cloth that falls over a body, fine shapes turned into relief on coarse ones, and packing for the game |
+
+### Ottilie
+
+`hero.py` still makes her as she first was, with a face and long hair of her own. Since January 2027 she wears another head: "Isabelle" by David Marín ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), fitted to this body, with a shorter back and neck. The scripts that fitted it are not in this repository.
+
+So these files are not what the workshop makes: `data/hero.js`, `tex/hero_col.webp`, `tex/hero_nrm.webp`, `img/plate2.webp` and `img/plate3.webp`. `build.sh`, and its parts `figures` and `pictures`, would write the first Ottilie over them. Name another folder with `GAME=` to keep them.
 
 ## The rest
 

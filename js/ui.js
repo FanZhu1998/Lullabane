@@ -383,12 +383,23 @@ export class UI {
     this.row(p, label, g);
   }
   credits(p) {
-    for (const [h, t] of CREDITS) {
+    for (const [h, t, links = []] of CREDITS) {
       const a = document.createElement('h3'),
         b = document.createElement('p');
       a.textContent = h;
       b.textContent = t;
       p.append(a, b);
+      for (const [n, url] of links) {
+        const c = document.createElement('p'),
+          l = document.createElement('a');
+        l.href = url;
+        l.target = '_blank';
+        l.rel = 'noopener';
+        l.style.cssText = 'color:inherit;overflow-wrap:anywhere';
+        l.textContent = url.replace('https://', '').replace(/\/$/, '');
+        c.append(n + ': ', l);
+        p.append(c);
+      }
     }
   }
 }

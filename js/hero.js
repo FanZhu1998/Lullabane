@@ -15,9 +15,21 @@ export class Hero {
     const ch = [];
     for (let i = 0; i < 10; i++)
       ch.push({ b: [0, 1, 2].map(k => `sk${i}_${k}`), k: 0.1, kf: 0.5, w: 1, g: 8, pad: 0.03, ext: 1, drag: 0.95, lim: [0, 0.2, 0.36, 0.52] });
-    for (const n of ['hc', 'hl', 'hr'])
-      ch.push({ b: [0, 1, 2, 3].map(k => n + k), k: 0.03, kf: 0.42, w: 1.5, g: 9.5, col: 2, pad: 0.015, drag: 0.95 });
-    for (const n of ['fl', 'fr']) ch.push({ b: [0, 1, 2].map(k => n + k), k: 0.11, kf: 0.6, w: 1.1, g: 8, col: false, drag: 0.94 });
+    ch.push({
+      b: [0, 1, 2, 3].map(k => 'hc' + k),
+      k: 0.06,
+      kf: 0.7,
+      w: 1.5,
+      g: 4,
+      col: 2,
+      pad: 0.015,
+      drag: 0.95,
+      lim: [0, 0.015, 0.035, 0.065, 0.095],
+    });
+    for (const n of ['hl', 'hr'])
+      ch.push({ b: [0, 1, 2, 3].map(k => n + k), k: 0.1, kf: 0.75, w: 1.3, g: 0, col: false, drag: 0.94, lim: [0, 0.007, 0.016, 0.028, 0.042] });
+    for (const n of ['fl', 'fr'])
+      ch.push({ b: [0, 1, 2].map(k => n + k), k: 0.11, kf: 0.6, w: 1.1, g: 8, col: false, drag: 0.94, lim: [0, 0.01, 0.022, 0.036] });
     for (const n of ['tailL', 'tailR']) ch.push({ b: [0, 1, 2].map(k => n + k), k: 0.035, kf: 0.6, w: 1.6, g: 6, drag: 0.96 });
     const C = (this.C = new Chains(a, ch));
     C.ring(
@@ -1018,6 +1030,10 @@ export class Hero {
     if (this.still < 3.4) return;
     const c = G.gfx.cam.position,
       r = angd(this.yaw, Math.atan2(c.x - this.p[0], c.z - this.p[2]));
+    if (Math.abs(r) > 1.2) {
+      this.back = null;
+      return;
+    }
     if (!this.back) this.back = { s: Math.abs(r) > 2.8 ? 1 : Math.sign(r) || 1, w: 0 };
     const b = this.back;
     b.r = Math.abs(r) > 2.1 ? b.s * 2.1 : r;

@@ -103,6 +103,15 @@ export const CREDITS = [
     'Music',
     'Composed for this game and rendered from recorded instruments: Versilian Studios Chamber Orchestra 2 Community Edition and VCSL (CC0), and Sonatina Symphonic Orchestra by Mattias Westlund (CC Sampling Plus 1.0).',
   ],
+  [
+    'Ottilie’s head',
+    '“Isabelle” by David Marín, under the Creative Commons Attribution 4.0 licence. For this game it was set on her shoulders, its hair was dyed, its pointed ears were changed for human ones, and it was made lighter and given joints so that she can blink and her hair can swing.',
+    [
+      ['The original', 'https://sketchfab.com/3d-models/isabelle-58e7fb2bc54846d2bc5a44763f511adf'],
+      ['The artist', 'https://sketchfab.com/louten'],
+      ['The licence', 'https://creativecommons.org/licenses/by/4.0/'],
+    ],
+  ],
   ['Figures', 'Sculpted from the MakeHuman base mesh (CC0). Everything else in the Hush was built for this game.'],
   ['Letters', 'Grenze Gotisch by Omnibus-Type and the Fell Types digitised by Igino Marini, both under the SIL Open Font License.'],
   ['Engine', 'three.js, MIT License.'],

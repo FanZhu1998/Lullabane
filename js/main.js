@@ -294,6 +294,10 @@ class Game {
     h.reset([s[0], this.ground.height(s[0], s[2], s[1] + 1, 1), s[2]], 0);
     h.fight = 0;
     this.poseTitle();
+    if (first && this.gfx.q === 1 && this.gfx.scale === 1) {
+      this.gfx.scale = 1.32; // she is close to the lens here: begin as sharp as it may get. adapt() takes it back where that is too much
+      this.gfx.resize(true);
+    }
     document.body.classList.add('attitle');
     ui.show('load', false);
     ui.show('title');
@@ -307,21 +311,18 @@ class Game {
     ui.show('go', !this.au.ctx);
     this.mainMenu();
   }
-  /** she waits by the way in, her back half turned; now and then she looks round at us, and away again */
+  /** she waits by the way in, side on against the moon, her eyes on the garden; she never looks round at us */
   poseTitle() {
     const h = this.hero,
       t0 = this.time;
     h.p[0] -= 0.1;
-    h.yaw = 1.08;
+    h.yaw = 1.75;
     h.st = 'scene';
-    h.turned = 0;
     h.scenePose = () => {
       const t = this.time - t0,
-        c = t % 17,
-        on = t > 1.1 && c < 13.2;
-      h.turned = damp(h.turned, on ? 1 : 0, 2.2, 1 / 60);
-      h.look_ = this.state === 'title' ? (on ? this.gfx.cam.position.toArray() : [h.p[0] + 3, h.p[1] + 2.6, h.p[2] + 6]) : null;
-      return A.vigil(this.time, h.turned);
+        a = h.yaw + 0.06 * Math.sin(t * 0.23);
+      h.look_ = this.state === 'title' ? [h.p[0] + Math.sin(a) * 6, h.p[1] + 1.38 + 0.12 * Math.sin(t * 0.17), h.p[2] + Math.cos(a) * 6] : null;
+      return A.vigil(this.time, 0);
     };
     h.pose = A.vigil(this.time, 0);
   }
@@ -332,7 +333,7 @@ class Game {
       port = A_ < 0.85,
       m = this.stage.id === 'garden' ? -0.108 : 0,
       d = 1.5,
-      p = [h[0] + (port ? 0.045 : 0.06) - Math.sin(m) * d, h[1] + (port ? 1.13 : 1.2), h[2] - Math.cos(m) * d],
+      p = [h[0] + (port ? 0.045 : 0.06) - Math.sin(m) * d, h[1] + (port ? 1.02 : 1.09), h[2] - Math.cos(m) * d],
       k = m + (port ? -0.033 : 0.32),
       e = port ? 0.167 : 0.115;
     return { p, a: [p[0] + Math.sin(k) * 5, p[1] + Math.tan(e) * 5, p[2] + Math.cos(k) * 5], f: port ? 48 : 46, tin: 0.001, title: true, lens: 0.55 };
@@ -1481,6 +1482,7 @@ class Game {
     this.tick(rdt);
     if (this.state !== 'load') this.adapt(rdt);
   }
+  /** trade sharpness for smoothness: fewer pixels when frames are late, more when there is room, and never twice the same mistake */
   /** hold the frame rate: sharpness goes first, but only so far; then the floor's mirror is drawn every other time, and at last not at all. When there is room again, all of it comes back.
    *  Where sixty pictures a second are out of reach even so, a good picture thirty times a second is the better one */
   adapt(dt) {

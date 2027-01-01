@@ -110,8 +110,9 @@ It has three parts, and draws without a graphics card, so together they take abo
 ## Credits
 
 - **Music:** composed for this game and rendered from recorded instruments: [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) and the [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (both CC0), and [Sonatina Symphonic Orchestra](https://github.com/peastman/sso) by Mattias Westlund ([CC Sampling Plus 1.0](https://creativecommons.org/licenses/sampling+/1.0/)).
-- **Figures:** sculpted from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh (CC0).
+- **Ottilie's head:** ["Isabelle"](https://sketchfab.com/3d-models/isabelle-58e7fb2bc54846d2bc5a44763f511adf) by [David Marín](https://sketchfab.com/louten), under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/). Changed for this game: it was set on her shoulders, its hair was dyed, its pointed ears were swapped for human ones, and it was made lighter and given joints so that she can blink and her hair can swing.
+- **Figures:** everyone else, and the rest of Ottilie, sculpted from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh (CC0).
 - **Letters:** [Grenze Gotisch](https://fonts.google.com/specimen/Grenze+Gotisch) by Omnibus-Type, and [IM Fell DW Pica](https://fonts.google.com/specimen/IM+Fell+DW+Pica) from the Fell Types digitised by Igino Marini (both SIL Open Font License).
 - **3D engine:** [three.js](https://threejs.org) (MIT License).
 
-Everything else was made for this game, by the code in this repository.
+Everything else was made for this game, nearly all of it by the code in this repository. [The workshop](workshop#ottilie) says what isn't.
